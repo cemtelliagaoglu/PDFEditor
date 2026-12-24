@@ -23,9 +23,9 @@ jobs:
           node test/sweep.mjs --exe "$exe"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: shots-${{ matrix.os }}, path: shots }
+        with: { name: 'shots-${{ matrix.os }}', path: shots }
       - uses: actions/upload-artifact@v4
-        with: { name: installers-${{ matrix.os }}, path: 'dist/PDFEditor-*.*', if-no-files-found: error }
+        with: { name: 'installers-${{ matrix.os }}', path: 'dist/PDFEditor-*.*', if-no-files-found: error }
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
