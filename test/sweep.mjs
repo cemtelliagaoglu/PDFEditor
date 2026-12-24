@@ -48,4 +48,4 @@ for (const id of ids) {
   await page.evaluate(() => { if (S.alt === 'compare') document.querySelector('#alt .bar button').click() })
 }
 console.log(fs.readdirSync(out).map(f => `${f} ${fs.statSync(path.join(out, f)).size}`).join('\n')); const n = log.filter(l => l[1]).length; console.log(n ? `${n} FAILED` : 'Sweep ok')
-await app.evaluate(({ app }) => app.exit(0)).catch(() => {}); if (!process.env.KEEP) fs.rmSync(tmp, { recursive: true, force: true }); process.exit(n ? 1 : 0)
+await app.evaluate(({ app }) => app.exit(0)).catch(() => {}); try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }) } catch { /* Windows may still hold the profile */ }; server.closeAllConnections(); server.close(); process.exitCode = n ? 1 : 0
