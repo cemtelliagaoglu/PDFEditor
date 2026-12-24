@@ -72,7 +72,7 @@ export async function toDocx(s, pages) {
         children: x.runs.flatMap(r => r.text.split('\n').map((t, k) => new docx.TextRun({ text: t, break: k ? 1 : 0, font: family(r.font), size: Math.round(r.size * 2), color: hex(r.color), bold: traits(r.font).bold, italics: traits(r.font).italic })))
       })
     })
-    return { properties: { page: { size: { width: Math.round(W * 20), height: Math.round((b[3] - b[1]) * 20) }, margin: { top: 720, bottom: 360, left: Math.round(left * 20), right: 720 } } }, children }
+    return { properties: { page: { size: { width: Math.round(W * 20), height: Math.round((b[3] - b[1]) * 20) }, margin: { top: 720, bottom: 360, left: Math.max(0, Math.round(left * 20)), right: 720 } } }, children }
   })
   return new Uint8Array(await docx.Packer.toBuffer(new docx.Document({ sections })))
 }

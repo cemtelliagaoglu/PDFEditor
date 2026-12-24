@@ -1,0 +1,39 @@
+name: build
+on:
+  push: { branches: [main], tags: ['v*'] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  build:
+    strategy: { fail-fast: false, matrix: { os: [macos-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - name: Drive the packaged app
+        shell: bash
+        run: |
+          mkdir -p shots
+          if [ "$RUNNER_OS" = Windows ]; then exe=dist/win-unpacked/PDFEditor.exe; else exe=dist/mac-arm64/PDFEditor.app/Contents/MacOS/PDFEditor; fi
+          node test/ui.mjs shots "$exe"
+          node test/sweep.mjs --exe "$exe"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots-${{ matrix.os }}, path: shots }
+      - uses: actions/upload-artifact@v4
+        with: { name: installers-${{ matrix.os }}, path: 'dist/PDFEditor-*.*', if-no-files-found: error }
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: installers-*, merge-multiple: true, path: files }
+      - run: cd files && rm -f *.blockmap && sha256sum * > SHA256SUMS.txt && gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "PDFEditor $GITHUB_REF_NAME" --notes-file ../docs/release-notes.md *
+        env: { GH_TOKEN: '${{ github.token }}' }

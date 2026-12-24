@@ -318,6 +318,7 @@ export class Session {
       if (o.rect && (a.hasRect() || o.type === 'Stamp')) a.setRect(o.rect)
       if (o.type === 'FreeText') { a.setDefaultAppearance(o.font || 'Helv', o.size || 12, color || [0, 0, 0]); a.setBorderWidth(o.width || 0) } else if (color && !o.image && !o.stamp) a.setColor(color)
       if (o.width !== undefined && o.type !== 'FreeText' && a.hasBorder()) a.setBorderWidth(o.width)
+      if (o.caption) a.setLineCaption(true)
       if (o.fill && a.hasInteriorColor()) a.setInteriorColor(hexColor(o.fill))
       if (o.contents) a.setContents(o.contents)
       if (o.opacity !== undefined && o.opacity < 1) a.setOpacity(o.opacity)

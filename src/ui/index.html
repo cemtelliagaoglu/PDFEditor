@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data: blob:">
+<title>PDFEditor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="tabs" role="tablist"></header>
+<nav id="modes" aria-label="Sections"></nav>
+<div id="ribbon" role="toolbar" aria-label="Tools"></div>
+<main>
+  <aside id="side"><div id="sideTabs" role="tablist"></div><div id="sideBody"></div></aside>
+  <section id="stage">
+    <form id="find" hidden></form>
+    <div id="view" tabindex="0"><div id="pages"></div></div>
+    <div id="home"></div>
+    <div id="alt" hidden></div>
+  </section>
+  <aside id="inspector" hidden></aside>
+</main>
+<footer id="status"></footer>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
